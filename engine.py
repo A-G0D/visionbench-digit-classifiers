@@ -15,7 +15,9 @@ METHODS = {
     "neighbor": {"name": "1-nearest neighbor", "feature": "pixels", "rule": "Euclidean, first tie"},
     "ridge": {"name": "HOG + ridge", "feature": "hog", "rule": "Centered one-hot ridge, λ = 1"},
 }
-ENV = dict(python=platform.python_version(), numpy=np.__version__, machine=platform.machine(),
+BLAS = np.__config__.show(mode="dicts").get("Build Dependencies", {}).get("blas", {})
+ENV = dict(blas={key: BLAS.get(key, "unknown") for key in ("name", "version")},
+           python=platform.python_version(), numpy=np.__version__, machine=platform.machine(),
            os=platform.system(), threads=1,
            engine=fingerprint(Path(__file__).read_bytes() + Path(__file__).with_name('datasets.py').read_bytes()))
 

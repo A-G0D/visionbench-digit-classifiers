@@ -14,6 +14,7 @@ def pack(x, y):
 
 
 def save(filename, **fields):
+    fields["credit"] += " https://creativecommons.org/licenses/by/4.0/"
     meta, body = validate(dict(schema="vb-1", license="CC-BY-4.0", **fields))
     print(filename, meta["id"], meta["train"], meta["test"])
     (OUT / (filename + ".json")).write_bytes(body)
