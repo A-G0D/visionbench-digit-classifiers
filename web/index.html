@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visionbench · CPU experiments</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a href="#runs" class="brand"><img src="/mark.svg" alt="">Visionbench</a>
+<nav><a href="#runs" id="runs">Experiments</a><a href="#data" id="data">Datasets</a></nav>
+<span id="cpu" class="mono"><i></i> CPU local</span>
+<button class="primary" id="new" data-action="new">＋ &nbsp;New experiment</button>
+</div></header>
+<div role="alert" id="warning" hidden></div>
+<main class="wrap" id="app"><p>Loading experiments…</p></main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+</body>
+</html>
